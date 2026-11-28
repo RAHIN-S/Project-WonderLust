@@ -1,0 +1,62 @@
+<% layout('layouts/boilerplate') -%>
+    <br>
+    <div class="row">
+        <div class="col-8 offset-2">
+
+            <form method="post" action="/listings" class="needs-validation" novalidate enctype="multipart/form-data">
+                <br>
+                <h3> Create a New Listing</h3> <br>
+                <div class="mb-3">
+                    <label for="title" class="form-label">Title</label>
+                    <input type="text" name="listing[title]" placeholder="Add a Catchy title" class="form-control"
+                        required />
+                    <!-- <div class="invalid-feedback">Please enter a title.</div> -->
+                </div>
+                <br />
+                <div class="mb-3">
+                    <label for="description" class="form-label">Description</label>
+                    <textarea type="text" name="listing[description]" placeholder="Enter Description"
+                        class=" form-control" required></textarea>
+                    <div class="invalid-feedback">Please enter a description.</div>
+                </div>
+                <br />
+
+                <div class="row">
+                    <div class="mb-3 col-lg-3 col-md-12">
+                        <label for="price" class="form-label">Price</label>
+                        <input type="number" name="listing[price]" placeholder="1200" class=" form-control"  required/>
+                        <div class="invalid-feedback">Please enter a price.</div>
+                    </div>
+                    <br />
+                    <div class="mb-3 col-lg-9 col-md-12">
+                        <label for="country" class="form-label">Country</label>
+                        <input type="text" name="listing[country]" placeholder="India" class=" form-control" required />
+                        <div class="invalid-feedback">Please enter a country.</div>
+                    </div>
+                </div>
+
+                <br />
+                <!-- <div class="mb-3 col-lg-12 col-md-12">
+                    <label for="link" class="form-label">Image</label>
+                    <input type="text" name="listing[link]" placeholder="Enter Link" class=" form-control" />
+                </div> -->
+                <!-- upload file -->
+                <div class="mb-3 col-lg-12 col-md-12">
+                    <label for="link" class="form-label">Upload Image</label>
+                    <input type="file" name="listing[image]" class=" form-control" />
+                </div>
+                <br />
+                <div class="mb-3">
+                    <label for="location" class="form-label">Location</label>
+                    <input type="text" name="listing[location]" placeholder="Delhi, Mumbai, Pune" class=" form-control"
+                        required />
+                    <div class="invalid-feedback">Please enter a location.</div>
+                </div>
+                <br />
+                <div class="mb-3">
+                    <button class="btn btn-dark add-btn">Add</button>
+                    <br> <br>
+                </div>
+            </form>
+        </div>
+    </div>

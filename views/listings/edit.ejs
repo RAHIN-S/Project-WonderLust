@@ -1,0 +1,66 @@
+<% layout('layouts/boilerplate') -%>
+
+    <body>
+        <div class="box">
+            <h2>Edit Listing</h2>
+
+            <form method="post" action="/listings/<%=list._id%>?_method=PUT" class="needs-validation"
+                enctype="multipart/form-data" novalidate>
+                <div class="row">
+                    <div class="col-8 offset-2">
+
+                        <div class="mb-3">
+                            <label for="title" class="form-label">Title</label>
+                            <input type="text" name="listing[title]" value='<%=list.title%>' class=" form-control"
+                                required />
+                        </div>
+
+                        <br />
+                        <div class="mb-3">
+                            <label for="description" class="form-label">Description</label>
+                            <textarea name="listing[description]" class=" form-control"
+                                required><%=list.description%></textarea>
+                        </div>
+                        <br />
+
+                        <div class="row">
+                            <div class="mb-3 col-lg-3 col-md-12">
+                                <label for="price" class="form-label">Price</label>
+                                <input type="number" name="listing[price]" value='<%=list.price%>' class=" form-control"
+                                    required />
+                            </div>
+                            <br />
+                            <div class="mb-3 col-lg-9 col-md-12">
+                                <label for="location" class="form-label">Location</label>
+                                <input type="text" name="listing[location]" value='<%=list.location%>'
+                                    class=" form-control" required />
+                            </div>
+                            <br />
+
+                            <div class="mb-3">
+                                <label for="" class="form-label">Image Preview</label> <br>
+                                <img src="<%=originalImageURL%>" alt="broken" />
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="image" class="form-label">Upload New
+                                    Image</label>
+                                <input type="file" name="listing[image]" id="image" class=" form-control" />
+                            </div>
+                        </div>
+                        <br />
+                        <div class="mb-3">
+                            <label for="country" class="form-label">Country</label>
+                            <input type="text" name="listing[country]" value='<%=list.country%>' class=" form-control"
+                                required />
+                        </div>
+                        <br />
+                        <div class="mb-3">
+                            <button class="btn btn-dark add-btn">Add</button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+        <script src="/js/script.js"></script>
+    </body>
